@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export default function FooterV1() {
   return (
@@ -28,7 +29,6 @@ export default function FooterV1() {
                 { href: "/v1", label: "Start" },
                 { href: "/v1/wesela", label: "Wesela" },
                 { href: "/v1/przyjecia", label: "Przyjęcia" },
-                { href: "/v1/sala-konferencyjna", label: "Konferencje" },
                 { href: "/v1/galeria", label: "Galeria" },
                 { href: "/v1/kontakt", label: "Kontakt" },
               ].map((l) => (
@@ -92,6 +92,8 @@ export default function FooterV1() {
             </ul>
           </div>
         </div>
+
+        <ThemeSwitcher />
 
         <div className="border-t border-[#f5f0e8]/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-[0.3em] text-[#f5f0e8]/30">
           <p>© {new Date().getFullYear()} Salon Euforia</p>

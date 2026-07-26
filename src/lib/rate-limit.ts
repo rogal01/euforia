@@ -44,7 +44,7 @@ if (typeof setInterval !== "undefined") {
   }, BUCKET_GC_MS).unref?.();
 }
 
-export function rateLimit(
+function rateLimitLocal(
   key: string,
   opts: RateLimitOptions
 ): RateLimitResult {
@@ -80,18 +80,86 @@ export function rateLimit(
   };
 }
 
+export async function rateLimit(
+  key: string,
+  opts: RateLimitOptions
+): Promise<RateLimitResult> {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  if (upstashUrl && upstashToken) {
+    try {
+      const windowSeconds = Math.ceil(opts.windowMs / 1000);
+      const res = await fetch(`${upstashUrl.replace(/\/$/, "")}/pipeline`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${upstashToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify([
+          ["INCR", key],
+          ["TTL", key],
+        ]),
+        signal: AbortSignal.timeout(3000),
+      });
+
+      if (res.ok) {
+        const data = (await res.json()) as Array<{ error?: string; result: number }>;
+        if (Array.isArray(data) && data.length === 2 && !data[0].error && !data[1].error) {
+          const count = data[0].result;
+          let ttl = data[1].result;
+
+          if (ttl < 0) {
+            await fetch(`${upstashUrl.replace(/\/$/, "")}/EXPIRE/${encodeURIComponent(key)}/${windowSeconds}`, {
+              method: "GET",
+              headers: { Authorization: `Bearer ${upstashToken}` },
+            });
+            ttl = windowSeconds;
+          }
+
+          if (count > opts.max) {
+            return {
+              allowed: false,
+              remaining: 0,
+              retryAfterSeconds: ttl > 0 ? ttl : windowSeconds,
+            };
+          }
+
+          return {
+            allowed: true,
+            remaining: Math.max(0, opts.max - count),
+            retryAfterSeconds: 0,
+          };
+        }
+      }
+    } catch (err) {
+      console.error("[rate-limit] Upstash Redis error, falling back to local memory:", err);
+    }
+  }
+
+  return rateLimitLocal(key, opts);
+}
+
 // Pomocnik: wyciągnij IP klienta z nagłówka X-Forwarded-For (lub awaryjnie
-// z innych znanych nagłówków). W trscie Next.js działającym za proxy/CDN
-// X-Forwarded-For powinien być ustawiony. Bierzemy pierwszy wpis — to
-// oryginalny klient.
-export function getClientIp(req: { headers: { get(name: string): string | null } }): string {
+// z innych znanych nagłówków). W trasie Next.js działającym za proxy/CDN
+// priorytetyzujemy bezpieczne platform-level i connection-level IP (req.ip).
+export function getClientIp(req: {
+  ip?: string;
+  headers: { get(name: string): string | null };
+}): string {
+  if (req.ip) return req.ip;
+
+  const cfConnectingIp = req.headers.get("cf-connecting-ip");
+  if (cfConnectingIp) return cfConnectingIp;
+
+  const realIp = req.headers.get("x-real-ip");
+  if (realIp) return realIp;
+
   const xff = req.headers.get("x-forwarded-for");
   if (xff) {
     // "client, proxy1, proxy2" — bierzemy pierwszego.
     const first = xff.split(",")[0]?.trim();
     if (first) return first;
   }
-  const realIp = req.headers.get("x-real-ip");
-  if (realIp) return realIp;
   return "unknown";
 }

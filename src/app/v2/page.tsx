@@ -22,8 +22,8 @@ export const metadata = buildMetadata({
 const services = [
   { num: "01", title: "Wesela", desc: "Kompleksowa organizacja wesela na miarę Twoich marzeń. Sala na 300 osób, ogród, własna kuchnia.", href: "/v2/wesela", seed: PLACEHOLDER_SEEDS.hero },
   { num: "02", title: "Przyjęcia", desc: "Komunie, chrzciny, urodziny, rocznice — z pełną obsługą i elegancką oprawą.", href: "/v2/przyjecia", seed: PLACEHOLDER_SEEDS.table },
-  { num: "03", title: "Konferencje", desc: "Nowoczesna sala konferencyjna z pełnym wyposażeniem AV. Idealna na bankiety firmowe.", href: "/v2/sala-konferencyjna", seed: PLACEHOLDER_SEEDS.conf },
-  { num: "04", title: "Galeria", desc: "Zobacz nasze wnętrza, ogród i dotychczasowe realizacje — każde z tych zdjęć to historia.", href: "/v2/galeria", seed: PLACEHOLDER_SEEDS.detail },
+  { num: "03", title: "Ogród", desc: "700 m² na ceremonie plenerowe, sesje zdjęciowe i wieczorne przyjęcia pod gwiazdami.", href: "/v2/galeria", seed: PLACEHOLDER_SEEDS.ceremony },
+  { num: "04", title: "Galeria", desc: "Zobacz nasze wnętrza i realizacje — każde z tych zdjęć to historia, którą opowiedzieliśmy razem.", href: "/v2/galeria", seed: PLACEHOLDER_SEEDS.detail },
 ];
 
 const features = [
@@ -43,12 +43,12 @@ export default function V2Home() {
         <div className="absolute inset-0 z-0 v2-kenburns">
           <CinemaImage
             alt="Sala główna Euforii w świetle wieczornym"
-            src={placeholder(PLACEHOLDER_SEEDS.hero, 1920, 1280)}
+            src="/drone_shot.jpg"
             fill
-            className="!opacity-50"
+            className="!opacity-45"
             wrapperClassName="absolute inset-0 !block"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0c0a08]/70 via-[#0c0a08]/60 to-[#0c0a08]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0c0a08]/75 via-[#0c0a08]/60 to-[#0c0a08]" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0c0a08] via-transparent to-[#0c0a08]/40" />
         </div>
 
@@ -90,12 +90,9 @@ export default function V2Home() {
                 zostają w pamięci na zawsze. Sala na 300 osób, ogród, własna kuchnia —
                 wszystko w jednym miejscu w sercu Mazowsza.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link href="/v2/kontakt" className="cta-glow text-[11px] uppercase tracking-[0.25em] text-[#0c0a08] font-medium px-10 py-5 text-center" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+              <div className="flex">
+                <Link href="/v2/kontakt" className="cta-glow text-[11px] uppercase tracking-[0.25em] text-[#0c0a08] font-medium px-12 py-5 text-center" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                   <span>Zarezerwuj termin</span>
-                </Link>
-                <Link href="/v2/galeria" className="text-[11px] uppercase tracking-[0.25em] text-[#f5f0e8] border border-[#f5f0e8]/20 px-10 py-5 hover:border-[#d4af6a] hover:text-[#d4af6a] transition-all text-center" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-                  Zobacz galerię
                 </Link>
               </div>
             </div>
@@ -105,31 +102,23 @@ export default function V2Home() {
 
       {/* ── MARQUEE ── */}
       <section className="py-12 border-y border-[#d4af6a]/10 overflow-hidden">
-        <div className="marquee-track flex gap-16 whitespace-nowrap">
-          {Array(2).fill(["Wesela", "Przyjęcia", "Konferencje", "Bankiety", "Ogród", "Catering", "Dekoracja"]).flat().map((w, i) => (
+        <div className="marquee-track flex gap-20 whitespace-nowrap">
+          {Array(2).fill(["Wesela", "Przyjęcia", "Ogród", "Catering", "Dekoracja", "Ceremonie"]).flat().map((w, i) => (
             <span key={i} className="text-[clamp(2rem,5vw,4rem)] font-[Playfair_Display] italic text-[#d4af6a]/30 shrink-0" style={{ letterSpacing: "-0.02em" }}>
-              {w} <span className="text-[#8a6f3a]/40 not-italic ml-16">✦</span>
+              {w} <span className="text-[#d4af6a]/15 not-italic mx-10">&mdash;</span>
             </span>
           ))}
         </div>
       </section>
 
-      {/* ── STATS ── */}
-      <section className="py-32 px-8 lg:px-16">
-        <div className="max-w-[1400px] mx-auto">
-          <RevealGroup className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#d4af6a]/20" stagger={130} variant="clip-up">
-            {[
-              { n: "200+", label: "Wesel" },
-              { n: "15", label: "Lat" },
-              { n: "300", label: "Gości" },
-              { n: "4.9", label: "Ocena ★" },
-            ].map((s) => (
-              <div key={s.label} className="v2-stat bg-[#0c0a08] p-12 text-center">
-                <p className="font-[Playfair_Display] text-7xl md:text-8xl text-[#d4af6a] mb-3" style={{ letterSpacing: "-0.04em", lineHeight: 1 }}>{s.n}</p>
-                <p className="text-[10px] uppercase tracking-[0.3em] text-[#f5f0e8]/40">{s.label}</p>
-              </div>
-            ))}
-          </RevealGroup>
+      {/* ── QUOTE BAR ── */}
+      <section className="py-24 px-8 lg:px-16 text-center border-b border-[#d4af6a]/10">
+        <div className="max-w-[900px] mx-auto">
+          <Reveal variant="fade-in">
+            <p className="font-[Playfair_Display] text-2xl md:text-3xl italic text-[#f5f0e8] leading-relaxed">
+              „Tworzymy scenografię dla najważniejszych historii w życiu. Spokój, prywatność i dyskretna luksusowa obsługa.”
+            </p>
+          </Reveal>
         </div>
       </section>
 

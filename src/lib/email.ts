@@ -61,9 +61,14 @@ export function isDevMode(): boolean {
 const BRAND_NAME = "Sala Bankietowa Euforia";
 const BRAND_TAGLINE = "Wyjątkowe chwile w wyjątkowym miejscu";
 
+function stripNewlines(input: string): string {
+  return String(input).replace(/[\r\n]+/g, " ").trim();
+}
+
 function buildSubject(payload: ContactMailPayload): string {
-  const subj = payload.subject || "Nowa wiadomość";
-  return `[${BRAND_NAME}] ${subj} — ${payload.name}`;
+  const subj = stripNewlines(payload.subject || "Nowa wiadomość");
+  const name = stripNewlines(payload.name);
+  return `[${BRAND_NAME}] ${subj} — ${name}`;
 }
 
 function buildHtml(payload: ContactMailPayload): string {
@@ -162,12 +167,9 @@ function buildText(payload: ContactMailPayload): string {
   return lines.join("\n");
 }
 
-// ---------- Wysyłka ----------
-
 export async function sendContactMail(payload: ContactMailPayload): Promise<SendResult> {
   // DEV MODE — brak SMTP_HOST. Logujemy i zwracamy dev:true.
   if (isDevMode()) {
-    // eslint-disable-next-line no-console
     console.log(
       [
         "",

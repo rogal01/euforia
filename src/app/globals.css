@@ -15,8 +15,38 @@
   --font-body: 'DM Sans', system-ui, sans-serif;
 }
 
+/* ── Scrollbar — floating overlay pill ── */
+
+/* Force the scrollbar to float over content so it doesn't create a white gutter */
 html {
   scroll-behavior: smooth;
+  /* Overlay scrollbar: floats over page without consuming layout space */
+  overflow-y: overlay;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 168, 76, 0.5) transparent;
+}
+
+/* Chromium / WebKit */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.5);
+  border-radius: 9999px;
+  transition: background 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 76, 0.9);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 body {
@@ -31,19 +61,7 @@ body {
   color: #1c1917;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #faf8f4;
-}
-::-webkit-scrollbar-thumb {
-  background: #c9a84c;
-  border-radius: 3px;
-}
 
-/* Nav blur */
 .nav-blur {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);

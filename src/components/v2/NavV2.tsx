@@ -17,7 +17,6 @@ export default function NavV2() {
   const links = [
     { href: "/v2/wesela", label: "Wesela" },
     { href: "/v2/przyjecia", label: "Przyjęcia" },
-    { href: "/v2/sala-konferencyjna", label: "Konferencje" },
     { href: "/v2/galeria", label: "Galeria" },
     { href: "/v2/kontakt", label: "Kontakt" },
   ];

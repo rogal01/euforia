@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
 
   // 3. Rate limit per IP.
   const ip = getClientIp(req);
-  const rl = rateLimit(`kontakt:${ip}`, {
+  const rl = await rateLimit(`kontakt:${ip}`, {
     max: RATE_LIMIT_MAX,
     windowMs: RATE_LIMIT_WINDOW_MS,
   });
@@ -83,7 +83,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, dev: result.dev });
   } catch (err) {
     // Logujemy tylko na serwerze — NIE ujawniamy szczegółów SMTP klientowi.
-    // eslint-disable-next-line no-console
     console.error("[kontakt] SMTP send failed:", err instanceof Error ? err.message : "unknown error");
     return NextResponse.json(
       {

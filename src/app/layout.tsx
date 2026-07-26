@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FloatingThemeSwitcher from "@/components/FloatingThemeSwitcher";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -45,6 +46,7 @@ export default function RootLayout({
           Przejdź do treści
         </a>
         {children}
+        <FloatingThemeSwitcher />
       </body>
     </html>
   );

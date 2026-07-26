@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export default function FooterV2() {
   return (
@@ -35,7 +36,6 @@ export default function FooterV2() {
                 { href: "/v2", label: "Start" },
                 { href: "/v2/wesela", label: "Wesela" },
                 { href: "/v2/przyjecia", label: "Przyjęcia" },
-                { href: "/v2/sala-konferencyjna", label: "Konferencje" },
                 { href: "/v2/galeria", label: "Galeria" },
                 { href: "/v2/kontakt", label: "Kontakt" },
               ].map((l) => (
@@ -111,6 +111,8 @@ export default function FooterV2() {
             </div>
           </div>
         </div>
+
+        <ThemeSwitcher />
 
         <div className="hairline mb-8" />
 

@@ -16,12 +16,7 @@ export const metadata = buildMetadata({
   ],
 });
 
-const stats = [
-  { n: "200+", label: "Zrealizowanych wesel" },
-  { n: "15 lat", label: "Doświadczenia" },
-  { n: "300", label: "Gości w sali" },
-  { n: "4.9 ★", label: "Średnia ocena" },
-];
+
 
 const services = [
   {
@@ -38,14 +33,14 @@ const services = [
   },
   {
     num: "03",
-    title: "Bankiety firmowe",
-    desc: "Sala konferencyjna z pełnym wyposażeniem AV. Konferencje, gale, bankiety korporacyjne.",
-    href: "/v1/sala-konferencyjna",
+    title: "Ogród",
+    desc: "700 m² zieleni na ceremonie plenerowe, sesje zdjęciowe i wieczorne przyjęcia pod gwiazdami.",
+    href: "/v1/galeria",
   },
   {
     num: "04",
     title: "Galeria",
-    desc: "Zobacz nasze wnętrza, ogród i realizacje. Każde zdjęcie to dowód na jakość, którą oferujemy.",
+    desc: "Zobacz nasze wnętrza i realizacje. Każde zdjęcie to dowód na jakość, którą oferujemy.",
     href: "/v1/galeria",
   },
 ];
@@ -74,18 +69,12 @@ export default function V1Home() {
               Eleganckie wnętrze, niepowtarzalny klimat, pełna organizacja.
               Ponikiew Duża, woj. mazowieckie.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/v1/galeria"
-                className="text-xs uppercase tracking-[0.25em] text-[#1c1a18] border border-[#1c1a18] px-8 py-4 hover:bg-[#1c1a18] hover:text-[#faf8f4] transition-all"
-              >
-                Zobacz galerię
-              </Link>
+            <div className="flex">
               <Link
                 href="/v1/kontakt"
-                className="text-xs uppercase tracking-[0.25em] text-[#d4af6a] border border-[#d4af6a] px-8 py-4 hover:bg-[#d4af6a] hover:text-[#1c1a18] transition-all"
+                className="text-xs uppercase tracking-[0.25em] text-[#d4af6a] border border-[#d4af6a] px-10 py-5 hover:bg-[#d4af6a] hover:text-[#1c1a18] transition-all"
               >
-                Zapytaj o termin
+                Zapytaj o wolny termin
               </Link>
             </div>
           </div>
@@ -94,18 +83,18 @@ export default function V1Home() {
           <div className="relative">
             <div className="aspect-[4/5] bg-[#1c1a18] overflow-hidden">
               <div
-                className="w-full h-full flex items-center justify-center"
+                className="w-full h-full flex items-center justify-center bg-cover bg-center bg-no-repeat relative"
                 style={{
-                  background:
-                    "linear-gradient(135deg, #1c1a18 0%, #2a2118 50%, #1c1a18 100%)",
+                  backgroundImage: "url('/drone_shot.jpg')",
                 }}
               >
-                <div className="text-center">
-                  <p className="text-[#d4af6a]/20 font-[Playfair_Display] text-[8rem] leading-none">
+                <div className="absolute inset-0 bg-[#1c1a18]/65" />
+                <div className="text-center relative z-10">
+                  <p className="text-[#d4af6a]/30 font-[Playfair_Display] text-[8rem] leading-none">
                     E
                   </p>
-                  <p className="text-[10px] uppercase tracking-[0.5em] text-[#d4af6a]/40 mt-4">
-                    Zdjęcie sali głównej
+                  <p className="text-[10px] uppercase tracking-[0.5em] text-[#d4af6a]/60 mt-4">
+                    Przestrzeń Bankietowa
                   </p>
                 </div>
               </div>
@@ -120,21 +109,12 @@ export default function V1Home() {
         </div>
       </section>
 
-      {/* ── STATS ── */}
-      <section className="py-20 px-8 lg:px-16 border-t border-[#1c1a18]/10">
-        <div className="max-w-[1400px] mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#1c1a18]/10">
-            {stats.map((s) => (
-              <div key={s.label} className="bg-[#faf8f4] p-10 text-center">
-                <p className="font-[Playfair_Display] text-5xl text-[#d4af6a] mb-2">
-                  {s.n}
-                </p>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-[#1c1a18]/50">
-                  {s.label}
-                </p>
-              </div>
-            ))}
-          </div>
+      {/* ── QUOTE BAR ── */}
+      <section className="py-20 px-8 lg:px-16 border-t border-[#1c1a18]/10 bg-[#1c1a18] text-[#faf8f4] text-center">
+        <div className="max-w-[900px] mx-auto">
+          <p className="font-[Playfair_Display] text-xl md:text-2xl italic text-[#d4af6a] leading-relaxed">
+            „Klimatyczne wnętrza, domowa gościnność i mistrzowska organizacja przyjęć od 15 lat.”
+          </p>
         </div>
       </section>
 

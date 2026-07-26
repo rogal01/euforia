@@ -26,17 +26,23 @@ export default function Home() {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-charcoal">
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-35 scale-105 transition-transform duration-[10s]"
             style={{
-              background:
-                "radial-gradient(ellipse at 30% 60%, rgba(201,168,76,0.12) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.08) 0%, transparent 50%), linear-gradient(160deg, #1c1917 0%, #292524 40%, #1c1917 100%)",
+              backgroundImage: "url('/drone_shot.jpg')",
             }}
           />
           <div
-            className="absolute inset-0 opacity-20"
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse at 30% 60%, rgba(201,168,76,0.1) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.06) 0%, transparent 50%), linear-gradient(180deg, rgba(28,25,23,0.4) 0%, rgba(28,25,23,0.65) 40%, rgba(28,25,23,0.9) 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 opacity-15"
             style={{
               backgroundImage:
-                "radial-gradient(circle at 50% 50%, rgba(201,168,76,0.15) 0%, transparent 50%), repeating-linear-gradient(45deg, rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 1px, transparent 1px, transparent 40px)",
+                "repeating-linear-gradient(45deg, rgba(201,168,76,0.02) 0px, rgba(201,168,76,0.02) 1px, transparent 1px, transparent 40px)",
             }}
           />
         </div>
@@ -57,18 +63,12 @@ export default function Home() {
             Nowoczesne wnętrze, niepowtarzalny klimat i pełna obsługa w sercu
             Mazowsza.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up delay-400">
-            <Link
-              href="/galeria"
-              className="px-8 py-4 bg-gold text-charcoal font-medium uppercase tracking-wider text-sm hover:bg-gold-light transition-colors"
-            >
-              Zobacz galerię
-            </Link>
+          <div className="flex justify-center animate-fade-up delay-400">
             <Link
               href="/kontakt"
-              className="px-8 py-4 border border-cream/30 text-cream font-medium uppercase tracking-wider text-sm hover:border-gold hover:text-gold transition-colors"
+              className="px-10 py-5 bg-gold text-charcoal font-medium uppercase tracking-[0.2em] text-xs hover:bg-gold-light transition-colors"
             >
-              Zapytaj o termin
+              Zapytaj o wolny termin
             </Link>
           </div>
         </div>
@@ -80,25 +80,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── STATS BAR ── */}
-      <section className="bg-charcoal py-10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          {[
-            { n: "200+", label: "Zrealizowanych wesel" },
-            { n: "15 lat", label: "Doświadczenia" },
-            { n: "300", label: "Gości w sali" },
-            { n: "4.9 ★", label: "Średnia ocena" },
-          ].map((s) => (
-            <div key={s.label} className="animate-fade-up">
-              <p className="font-display text-4xl text-gold mb-1">{s.n}</p>
-              <p className="text-xs uppercase tracking-wider text-cream/50">{s.label}</p>
-            </div>
-          ))}
+      {/* ── EDITORIAL QUOTE BAR ── */}
+      <section className="bg-charcoal py-16 px-6 lg:px-12 text-center border-y border-gold/20">
+        <div className="max-w-3xl mx-auto">
+          <p className="font-display text-xl md:text-2xl italic text-gold leading-relaxed">
+            „Wielkie chwile wymagają spokoju, elegancji i dbałości o każdy najmniejszy szczegół. Od piętnastu lat otwieramy drzwi naszej sali dla rodzin z całego Mazowsza.”
+          </p>
         </div>
       </section>
 
       {/* ── O NAS ── */}
-      <section className="py-24 px-6 lg:px-12">
+      <section className="py-28 px-6 lg:px-12">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           <div>
             <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-4">
@@ -125,7 +117,7 @@ export default function Home() {
               href="/kontakt"
               className="inline-flex items-center gap-3 text-charcoal font-medium group"
             >
-              <span className="border-b-2 border-gold pb-0.5 uppercase text-sm tracking-wider group-hover:text-gold transition-colors">
+              <span className="border-b-2 border-gold pb-0.5 uppercase text-xs tracking-widest group-hover:text-gold transition-colors">
                 Skontaktuj się z nami
               </span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-gold group-hover:translate-x-1 transition-transform">
@@ -136,31 +128,33 @@ export default function Home() {
 
           {/* Visual placeholder — 3 elegant image slots */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="col-span-2 aspect-[16/9] rounded-sm overflow-hidden bg-charcoal/5">
+            <div className="col-span-2 aspect-[16/9] rounded-sm overflow-hidden bg-charcoal/5 border border-charcoal/10">
               <div
                 className="w-full h-full flex items-center justify-center"
                 style={{
                   background: "linear-gradient(135deg, #292524 0%, #1c1917 100%)",
                 }}
               >
-                <div className="text-center text-cream/20">
-                  <div className="text-5xl mb-2">🏛️</div>
-                  <p className="text-xs uppercase tracking-widest text-cream/40">
-                    Zdjęcie sali głównej
+                <div className="text-center text-cream/30">
+                  <p className="text-xs uppercase tracking-[0.3em] font-medium text-gold/60 mb-1">
+                    01 · Przestrzeń
+                  </p>
+                  <p className="font-display italic text-lg text-cream/70">
+                    Sala Główna (do 300 osób)
                   </p>
                 </div>
               </div>
             </div>
-            <div className="aspect-square rounded-sm overflow-hidden bg-charcoal/5 flex items-center justify-center" style={{ background: "linear-gradient(135deg, #c9a84c22 0%, #e8d5a311 100%)" }}>
-              <div className="text-center text-gold/30">
-                <div className="text-3xl mb-1">🪴</div>
-                <p className="text-xs uppercase tracking-wider">Ogród</p>
+            <div className="aspect-square rounded-sm overflow-hidden border border-charcoal/10 flex items-center justify-center p-4 text-center" style={{ background: "linear-gradient(135deg, #faf8f4 0%, #f0ebe1 100%)" }}>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-gold font-medium mb-1">02 · Ogród</p>
+                <p className="font-display italic text-sm text-charcoal/80">Plenerowa Scena</p>
               </div>
             </div>
-            <div className="aspect-square rounded-sm overflow-hidden bg-charcoal/5 flex items-center justify-center" style={{ background: "linear-gradient(135deg, #c9a84c22 0%, #e8d5a311 100%)" }}>
-              <div className="text-center text-gold/30">
-                <div className="text-3xl mb-1">✨</div>
-                <p className="text-xs uppercase tracking-wider">Detale</p>
+            <div className="aspect-square rounded-sm overflow-hidden border border-charcoal/10 flex items-center justify-center p-4 text-center" style={{ background: "linear-gradient(135deg, #faf8f4 0%, #f0ebe1 100%)" }}>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-gold font-medium mb-1">03 · Kuchnia</p>
+                <p className="font-display italic text-sm text-charcoal/80">Autorskie Menu</p>
               </div>
             </div>
           </div>
@@ -168,59 +162,44 @@ export default function Home() {
       </section>
 
       {/* ── USŁUGI ── */}
-      <section className="py-24 px-6 lg:px-12 bg-charcoal/3">
+      <section className="py-28 px-6 lg:px-12 bg-charcoal/3 border-t border-charcoal/10">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="mb-16">
             <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-4">
-              Nasze usługi
+              Zakres oferty
             </p>
             <h2 className="font-display text-4xl md:text-5xl text-charcoal">
-              Każda uroczystość
+              Oferta dopracowana
               <br />
-              <em className="text-gold">zasługuje na idealny dzień</em>
+              <em className="text-gold">w każdym wymiarze</em>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="divide-y divide-charcoal/10 border-t border-b border-charcoal/10">
             {[
               {
-                emoji: "💒",
-                title: "Wesela",
-                desc: "Kompleksowa organizacja wesela — od dekoracji po oprawę muzyczną. Sala na 300 osób, ogród na ceremonię i wesele do białego rana.",
+                num: "01",
+                title: "Wesela i Przyjęcia Ślubne",
+                desc: "Kompleksowa organizacja uroczystości ślubnych — oprawa dekoratorska, własny catering, scenografia oświetleniowa oraz koordynacja dnia ślubu.",
               },
               {
-                emoji: "🎂",
-                title: "Przyjęcia",
-                desc: "Przyjęcia komunijne, chrzciny, przyjęcia urodzinowe i rocznicowe. Elastyczne menu i spersonalizowana obsługa.",
+                num: "02",
+                title: "Uroczystości Rodzinne",
+                desc: "Przyjęcia komunijne, chrzciny, jubileusze i rocznice. Kameralny klimat, menu dostosowane do preferencji i spersonalizowana obsługa.",
               },
               {
-                emoji: "🏢",
-                title: "Bankiety firmowe",
-                desc: "Konferencje, bankiety, gale i eventy korporacyjne. Wyposażona sala konferencyjna z nowoczesnym sprzętem AV.",
-              },
-              {
-                emoji: "🌿",
-                title: "Ogród",
-                desc: "Malowniczy ogród to idealne miejsce na ceremonię zaślubin, przyjęcie na świeżym powietrzu lub kieliszek champagne o zmierzchu.",
-              },
-              {
-                emoji: "🍽️",
-                title: "Obsługa cateringowa",
-                desc: "Własna kuchnia z doświadczonymi kucharzami. Dania tradycyjne i nowoczesne, dostosowane do preferencji gości.",
-              },
-              {
-                emoji: "💐",
-                title: "Dekoracja sali",
-                desc: "Profesjonalna dekoracja wnętrz i ogrodu. Kwiaty, oświetlenie, świeczniki — każdy detal dopracowany do perfekcji.",
+                num: "03",
+                title: "Ogród i Ceremonie Plenerowe",
+                desc: "Zielona przestrzeń o powierzchni 700 m² dedykowana ceremoniom zaślubin na świeżym powietrzu oraz sesjom zdjęciowym.",
               },
             ].map((s) => (
               <div
                 key={s.title}
-                className="bg-cream border border-charcoal/5 p-8 hover:border-gold/40 hover:shadow-lg transition-all group"
+                className="py-10 grid md:grid-cols-12 gap-6 items-baseline group hover:bg-gold/5 transition-colors px-4 -mx-4"
               >
-                <div className="text-4xl mb-5">{s.emoji}</div>
-                <h3 className="font-display text-2xl text-charcoal mb-3">{s.title}</h3>
-                <p className="text-warm-gray text-sm leading-relaxed">{s.desc}</p>
+                <span className="md:col-span-1 font-mono text-xs text-gold tracking-widest">{s.num}</span>
+                <h3 className="md:col-span-4 font-display text-2xl md:text-3xl text-charcoal group-hover:text-gold transition-colors">{s.title}</h3>
+                <p className="md:col-span-7 text-warm-gray text-sm leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>

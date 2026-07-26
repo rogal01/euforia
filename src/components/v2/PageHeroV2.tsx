@@ -1,6 +1,5 @@
 import Reveal from "./Reveal";
 import CinemaImage from "./CinemaImage";
-import { placeholder } from "@/lib/placeholder";
 
 const CSS_VAR = (v: string) => ({ ["--v2-delay" as string]: v } as React.CSSProperties);
 

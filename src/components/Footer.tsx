@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export default function Footer() {
   return (
@@ -22,7 +23,6 @@ export default function Footer() {
               { href: "/", label: "Start" },
               { href: "/wesela", label: "Wesela" },
               { href: "/przyjecia", label: "Przyjęcia" },
-              { href: "/sala-konferencyjna", label: "Sala konferencyjna" },
               { href: "/galeria", label: "Galeria" },
               { href: "/kontakt", label: "Kontakt" },
             ].map((l) => (
@@ -44,11 +44,11 @@ export default function Footer() {
           </p>
           <ul className="space-y-4 text-sm text-cream/60">
             <li className="flex items-start gap-3">
-              <span className="text-gold mt-0.5">📍</span>
+              <span className="text-gold font-medium uppercase text-[10px] tracking-widest pt-0.5">Adres</span>
               <span>Ponikiew Duża<br />gmina Różan, woj. mazowieckie</span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="text-gold">📞</span>
+              <span className="text-gold font-medium uppercase text-[10px] tracking-widest">Tel</span>
               <a href="tel:+48509114524" className="hover:text-gold transition-colors">
                 509 114 524
               </a>
@@ -58,7 +58,7 @@ export default function Footer() {
               </a>
             </li>
             <li className="flex items-center gap-3">
-              <span className="text-gold">✉️</span>
+              <span className="text-gold font-medium uppercase text-[10px] tracking-widest">Email</span>
               <a
                 href="mailto:biuro@salabankietowaeuforia.pl"
                 className="hover:text-gold transition-colors break-all"
@@ -95,7 +95,10 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-cream/10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-cream/40">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-6">
+          <ThemeSwitcher />
+        </div>
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 pb-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-cream/40">
           <p>
             © {new Date().getFullYear()} Sala Bankietowa Euforia. Wszelkie prawa
             zastrzeżone.
