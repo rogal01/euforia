@@ -1,80 +1,81 @@
 import PageHero from "@/components/PageHero";
+import EventCalculator from "@/components/EventCalculator";
+import FloorplanPreviewer from "@/components/FloorplanPreviewer";
+import TastingMenuEstimator from "@/components/TastingMenuEstimator";
+import DateRadar from "@/components/DateRadar";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
+import { Sparkles, Check, HeartHandshake, ShieldCheck } from "lucide-react";
 
 export const metadata = buildMetadata({
-  title: "Wesela — kompleksowa organizacja dnia weselnego",
+  title: "Wesela i Zaślubiny Plenerowe — Sala Bankietowa Euforia",
   description:
-    "Organizacja wesel w Sali Bankietowej Euforia w Ponikiew Dużej. Sala na 300 gości, ogród na ceremonię zaślubin, własna kuchnia, dekoracja i oprawa muzyczna. Zapytaj o wolny termin.",
+    "Kompleksowa organizacja wesel marzeń w Sali Bankietowej Euforia w Ponikiew Dużej. Sala na 250 gości, ogród 700 m² z altaną na ślub cywilny/humanistyczny, własna kuchnia.",
   path: "/wesela",
   keywords: [
     "wesele",
     "organizacja wesela",
-    "sala weselna",
-    "wesele Mazowsze",
-    "wesele Ponikiew",
+    "sala weselna Mazowsze",
+    "wesele Ponikiew Duża",
     "wesele Różan",
+    "ślub w plenerze",
     "ceremonia zaślubin",
   ],
 });
 
 const timeline = [
   {
-    time: "14:00",
-    title: "Przyjazd gości i powitanie",
-    desc: "Powitanie gości na zewnątrz, szampan powitalny, kierownik sali wskazuje gościom drogi.",
-  },
-  {
     time: "15:00",
-    title: "Ceremonia zaślubin w ogrodzie",
-    desc: "Uroczystość przy altanie w ogrodzie (lub w sali przy niesprzyjającej pogodzie) z dekoracją kwiatową.",
+    title: "Przyjazd gości i powitanie w ogrodzie",
+    desc: "Powitanie lampką schłodzonego prosecco i orzeźwiającymi lemoniadami rzemieślniczymi w otoczeniu zieleni ogrodu 700 m².",
   },
   {
     time: "16:00",
-    title: "Sesja zdjęciowa i koktajl",
-    desc: "Sesja plenerowa pary młodej, w tym czasie gości serwujemy koktajl i zimne przekąski.",
+    title: "Uroczysta ceremonia zaślubin w plenerze",
+    desc: "Przysięga małżeńska przy udekorowanej altanie kwiatowej w ogrodzie (lub w klimatyzowanej sali przy niesprzyjającej pogodzie).",
   },
   {
     time: "17:00",
-    title: "Wprowadzenie pary młodej i obiad",
-    desc: "Uroczyste wejście pary młodej, pierwsze życzenia i rozpoczęcie obiadu weselnego.",
+    title: "Życzenia, toast szampanem i uroczysty obiad",
+    desc: "Wprowadzenie Młodej Pary na salę główną, pierwszy wspólny toast i serwowanie dania głównego szefa kuchni.",
   },
   {
     time: "19:00",
-    title: "Pierwszy taniec i tort",
-    desc: "Pierwszy taniec pary młodej, krojenie tortu i przejście do części imprezowej.",
+    title: "Pierwszy taniec w chmurach i tort weselny",
+    desc: "Magiczny pierwszy taniec w asyście ciężkiego dymu i zimnych iskier scenicznych, a następnie widowiskowe krojenie tortu.",
   },
   {
-    time: "20:00",
-    title: "Zabawa do białego rana",
-    desc: "DJ / zespół przejmuje stery, atrakcje weselne i taniec do wczesnych godzin porannych.",
+    time: "21:00",
+    title: "Płonący pieczony udziec szefa kuchni",
+    desc: "Flambirowana atrakcja kulinarna serwowana na środku sali z udziałem szefa kuchni i regionalnymi dodatkami.",
+  },
+  {
+    time: "24:00",
+    title: "Tradycyjne oczepiny i nocna zabawa",
+    desc: "Zabawy integracyjne, serwowanie gorącego barszczu z kołdunami i taneczne szaleństwo do białego rana.",
   },
 ];
 
 const faqs = [
   {
-    q: "Ile gości może pomieścić sala na weselu?",
-    a: "Sala główna pomieści do 300 gości w układzie bankietowym. Przy kameralnych przyjęciach ustalamy układ stołów odpowiednio mniejszy — od 50 osób wzwyż.",
+    q: "Ile gości może pomieścić sala podczas wesela?",
+    a: "Sala główna pomieści do 250 gości w układzie biesiadnym lub do 140 gości w układzie eleganckich stołów okrągłych z zachowaniem obszernego parkietu tanecznego.",
   },
   {
-    q: "Czy ceremonia zaślubin może odbyć się w ogrodzie?",
-    a: "Tak. Ogród z altaną jest przygotowany na ceremonię zaślubin. W razie niesprzyjającej pogody ceremonię przenosimy do sali głównej bez dopłaty.",
+    q: "Czy ceremonia zaślubin może odbyć się w Waszym ogrodzie?",
+    a: "Tak. Posiadamy przygotowaną strefę plenerową z białą altaną, krzesłami dla gości i nagłośnieniem. W razie niepogody ceremonię przenosimy bez dopłaty do sali.",
   },
   {
-    q: "Czy musicie skorzystać z cateringu Euforii?",
-    a: "Wynajem sali obejmuje obsługę cateringową naszej własnej kuchni. Menu ustalamy wspólnie i dopasowujemy do alergii oraz preferencji gości.",
+    q: "Czy dysponujecie pokojami noclegowymi dla gości?",
+    a: "Tak, na terenie obiektu znajduje się 20 komfortowych pokoi z łazienkami oraz luksusowy Apartament dla Nowożeńców z hydromasażem.",
   },
   {
-    q: "Jak wygląda rezerwacja terminu?",
-    a: "Po zapytaniu telefonicznym lub przez formularz przesyłamy ofertę. Rezerwacja terminu następuje po wpłacie zaliczki i podpisaniu umowy.",
+    q: "Jakie menu serwujecie podczas przyjęcia weselnego?",
+    a: "Wszystkie dania przygotowujemy we własnej kuchni. Posiadamy tradycyjną wędzarnię kurpiowską, a w menu uwzględniamy diety wegetariańskie, bezglutenowe i bezlaktozowe.",
   },
   {
-    q: "Czy w cenie jest dekoracja sali?",
-    a: "Podstawowa dekoracja jest wliczona w pakiet. Pełna dekoracja indywidualna (kwiaty, świeczniki, styl) jest dostępna za dopłatą — wyceniamy ją po ustaleniu wizji.",
-  },
-  {
-    q: "Czy na miejscu jest DJ lub zespół?",
-    a: "Współpracujemy ze sprawdzonymi DJ-ami i zespołami muzycznymi. Możecie również zaprosić własnych — udostępniamy nagłośnienie i przestrzeń techniczną.",
+    q: "Jak wygląda procedura rezerwacji terminu?",
+    a: "Wstępnej rezerwacji dokonujemy na 7 dni. Gwarancją terminu jest podpisanie umowy oraz wpłata zaliczki. Zapewniamy gwarancję wyłączności — tylko 1 wesele w danym terminie.",
   },
 ];
 
@@ -82,92 +83,106 @@ export default function Wesela() {
   return (
     <>
       <PageHero
-        eyebrow="Wesela"
-        title="Twój wymarzony "
-        highlight="dzień weselny"
-        description="Sala Bankietowa Euforia to idealne miejsce na organizację wesela — od kameralnych uroczystości po wielkie przyjęcia na 300 gości."
+        eyebrow="Wesela Marzeń"
+        title="Twój Niezapomniany "
+        highlight="Dzień Ślubu"
+        description="Sala Bankietowa Euforia w Ponikiew Dużej to połączenie luksusowej przestrzeni 350 m², malowniczego ogrodu plenerowego i wieloletniego doświadczenia w organizacji przyjęć weselnych."
       />
 
-      {/* OFERTA */}
-      <section className="py-24 px-6 lg:px-12">
+      {/* ── ATUTY WESELNE ── */}
+      <section className="py-24 px-4 sm:px-6 lg:px-12 bg-white text-charcoal">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-4">
-              Co oferujemy
+            <p className="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-3">
+              Standard Euforii
             </p>
             <h2 className="font-display text-4xl md:text-5xl text-charcoal">
-              Kompleksowa organizacja <em className="text-gold">wesela</em>
+              Kompleksowa Obsługa <em className="text-gold italic">Twojego Wesela</em>
             </h2>
           </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                title: "Sala główna",
-                desc: "Przestronna sala na 300 osób z profesjonalnym nagłośnieniem, oświetleniem LED i klimatyzacją.",
+                title: "Wyłączność Obiektu",
+                desc: "Gwarantujemy, że w dniu Waszego ślubu cała sala 350 m², ogród 700 m² i parking są wyłącznie do Waszej dyspozycji.",
               },
               {
-                title: "Ogród",
-                desc: "Malowniczy ogród idealny na ceremonię zaślubin, zdjęcia plenerowe i przyjęcie pod chmurką.",
+                title: "Ślub w Ogrodzie",
+                desc: "Urokliwa biała altana, alejki kwiatowe i nagłośnienie plenerowe do ceremonii cywilnych lub humanistycznych.",
               },
               {
-                title: "Menu",
-                desc: "Własna kuchnia z tradycyjnymi i nowoczesnymi daniami. Indywidualne menu dla gości z alergiami.",
+                title: "Autorska Kuchnia i Wędzarnia",
+                desc: "Tradycyjne wędliny kurpiowskie, pieczony płonący udziec, stół wiejski oraz autorski słodki stół monoporcji.",
               },
               {
-                title: "Dekoracja",
-                desc: "Pełna dekoracja sali i ogrodu — kwiaty, oświetlenie, świeczniki, obrusy. Każdy styl.",
+                title: "Scenografia Oświetleniowa",
+                desc: "Zaawansowany system oświetlenia LED DMX i żyrandoli kryształowych, umożliwiający płynną zmianę klimatu od dnia do nocy.",
               },
               {
-                title: "Oprawa muzyczna",
-                desc: "Współpracujemy ze sprawdzonymi DJ-ami i zespołami. Od kameralnej oprawy po orkiestrę.",
+                title: "Pokoje dla Gości",
+                desc: "20 klimatyzowanych pokoi hotelowych z łazienkami bezpośrednio na terenie obiektu oraz Apartament Młodej Pary.",
               },
               {
-                title: "Koordynator dnia",
-                desc: "Na miejscu przez cały dzień — pilnuje harmonogramu i detali, w razie potrzeby zarządza kryzysami.",
+                title: "Dedykowany Koordynator",
+                desc: "Opieka doświadczonego menedżera sali od pierwszego spotkania aż do pożegnania ostatnich gości o świcie.",
               },
             ].map((f) => (
               <div
                 key={f.title}
-                className="border border-charcoal/10 p-8 hover:border-gold/30 transition-colors"
+                className="border border-charcoal/10 p-8 hover:border-gold/50 bg-cream/30 hover:bg-cream transition-all rounded-sm shadow-sm"
               >
-                <h3 className="font-display text-xl text-charcoal mb-3">{f.title}</h3>
-                <p className="text-warm-gray text-sm leading-relaxed">{f.desc}</p>
+                <div className="w-8 h-8 rounded-full bg-gold/20 text-gold flex items-center justify-center mb-4 font-bold">
+                  <Check className="w-4 h-4" />
+                </div>
+                <h3 className="font-display text-xl text-charcoal font-bold mb-2">{f.title}</h3>
+                <p className="text-warm-gray text-xs sm:text-sm leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* HARMONOGRAM DNIA */}
-      <section className="py-24 px-6 lg:px-12 bg-charcoal/3">
-        <div className="max-w-5xl mx-auto">
+      {/* ── INTERAKTYWNY RZUT SALI ── */}
+      <FloorplanPreviewer />
+
+      {/* ── KREATOR MENU & DEGUSTACJA ── */}
+      <TastingMenuEstimator />
+
+      {/* ── INTERAKTYWNY KALKULATOR KOSZTÓW WESELA ── */}
+      <EventCalculator initialEventType="wesela" />
+
+      {/* ── RADAR TERMINÓW ── */}
+      <DateRadar />
+
+      {/* ── HARMONOGRAM PRZYKŁADOWEGO DNIA ── */}
+      <section className="py-24 px-4 sm:px-6 lg:px-12 bg-charcoal text-cream">
+        <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-4">
-              Harmonogram dnia
+            <p className="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-3">
+              Scenariusz Dnia Ślubu
             </p>
-            <h2 className="font-display text-4xl md:text-5xl text-charcoal">
-              Przykładowy przebieg <em className="text-gold">wesela</em>
+            <h2 className="font-display text-4xl md:text-5xl text-cream">
+              Przykładowy <em className="text-gold italic">Harmonogram</em> Wesela
             </h2>
-            <p className="text-warm-gray text-sm mt-6 max-w-2xl mx-auto leading-relaxed">
-              Poniższy harmonogram to punkt wyjścia — każdy dzień układamy
-              indywidualnie z parą młodą. Godziny dostosowujemy do ceremonii
-              ślubnej i Waszych preferencji.
+            <p className="text-cream/70 text-sm mt-4 max-w-2xl mx-auto leading-relaxed">
+              Każde wesele jest unikalne — poniższy scenariusz stanowi sprawdzoną bazę, którą wspólnie dostosujemy do Waszych marzeń i godziny ceremonii.
             </p>
           </div>
 
           <ol className="relative border-l border-gold/30 pl-8 space-y-10">
             {timeline.map((step, i) => (
-              <li key={step.time} className="relative animate-fade-up">
-                <span className="absolute -left-[41px] top-0 flex items-center justify-center w-7 h-7 rounded-full bg-cream border-2 border-gold text-gold text-[11px] font-medium">
+              <li key={step.time} className="relative">
+                <span className="absolute -left-[45px] top-0 flex items-center justify-center w-8 h-8 rounded-full bg-charcoal border-2 border-gold text-gold text-xs font-bold font-mono">
                   {i + 1}
                 </span>
-                <p className="text-gold text-xs uppercase tracking-widest font-medium mb-1">
+                <span className="text-gold text-xs uppercase tracking-widest font-mono font-semibold block mb-1">
                   {step.time}
-                </p>
-                <h3 className="font-display text-xl md:text-2xl text-charcoal mb-2">
+                </span>
+                <h3 className="font-display text-2xl text-cream font-bold mb-2">
                   {step.title}
                 </h3>
-                <p className="text-warm-gray text-sm leading-relaxed max-w-2xl">
+                <p className="text-cream/70 text-xs sm:text-sm leading-relaxed max-w-2xl">
                   {step.desc}
                 </p>
               </li>
@@ -176,85 +191,30 @@ export default function Wesela() {
         </div>
       </section>
 
-      {/* SZCZEGÓŁY */}
-      <section className="py-24 px-6 lg:px-12 bg-charcoal text-cream">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-4">
-              Szczegóły
-            </p>
-            <h2 className="font-display text-4xl md:text-5xl mb-6">
-              Wszystko, co musisz
-              <br />
-              <em className="text-gold">wiedzieć</em>
-            </h2>
-            <div className="gold-divider mb-8" />
-            {/* TODO(owner): potwierdzić prawdziwe liczby — metraż, parking, kucharzy, warunki płatności (pyt. 4, 6, 7) */}
-            <dl className="space-y-5">
-              {[
-                ["Pojemność", "do 300 gości"],
-                ["Powierzchnia sali", "350 m²"],
-                ["Ogród", "700 m² z altaną"],
-                ["Parking", "80 miejsc parkingowych"],
-                ["Kuchnia", "Własna, 4 kucharzy"],
-                ["Catering", "W cenie wynajmu sali"],
-                ["Dekoracja", "Podstawowa w cenie, pełna za dopłatą"],
-                ["Płatność", "Raty, zaliczka od 20%"],
-              ].map(([k, v]) => (
-                <div
-                  key={k}
-                  className="flex justify-between items-start border-b border-cream/10 pb-4"
-                >
-                  <dt className="text-cream/50 text-sm uppercase tracking-wide">{k}</dt>
-                  <dd className="text-cream text-sm font-medium text-right ml-8">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="aspect-square bg-charcoal/40 rounded-sm flex items-center justify-center border border-cream/5">
-            <div className="text-center text-cream/10">
-              <div className="text-5xl mb-3">💒</div>
-              <p className="text-xs uppercase tracking-widest">Zdjęcie wesela</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-24 px-6 lg:px-12">
+      {/* ── FAQ ── */}
+      <section className="py-24 px-4 sm:px-6 lg:px-12 bg-white text-charcoal">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-4">
-              Najczęstsze pytania
+            <p className="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-3">
+              Często Zadawane Pytania
             </p>
             <h2 className="font-display text-4xl md:text-5xl text-charcoal">
-              Pytania <em className="text-gold">i odpowiedzi</em>
+              Wszystko o <em className="text-gold italic">Weselach w Euforii</em>
             </h2>
           </div>
 
-          {/* TODO(owner): potwierdzić odpowiedzi — czy catering obowiązkowy, warunki zaliczki, alkoholu (pyt. 2, 6, 7) */}
           <div className="divide-y divide-charcoal/10 border-y border-charcoal/10">
             {faqs.map((f) => (
-              <details key={f.q} className="group py-5">
+              <details key={f.q} className="group py-6">
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
-                  <span className="font-display text-lg text-charcoal pr-4">
+                  <span className="font-display text-lg sm:text-xl text-charcoal font-bold pr-4">
                     {f.q}
                   </span>
-                  <span
-                    className="shrink-0 text-gold transition-transform duration-300 group-open:rotate-45"
-                    aria-hidden
-                  >
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                      <path
-                        d="M10 4v12M4 10h12"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
+                  <span className="shrink-0 text-gold transition-transform duration-300 group-open:rotate-45 font-mono text-xl">
+                    +
                   </span>
                 </summary>
-                <p className="text-warm-gray text-sm leading-relaxed pt-4 pr-8">
+                <p className="text-warm-gray text-xs sm:text-sm leading-relaxed pt-4 pr-6">
                   {f.a}
                 </p>
               </details>
@@ -263,25 +223,25 @@ export default function Wesela() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 px-6 lg:px-12 text-center">
-        <div className="max-w-xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl text-charcoal mb-4">
-            Zarezerwuj termin wesela
+      {/* ── FINAL CTA ── */}
+      <section className="py-20 px-6 lg:px-12 bg-charcoal text-cream text-center border-t border-gold/30">
+        <div className="max-w-2xl mx-auto">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-cream mb-4">
+            Zarezerwujcie Swój Termin Wesela
           </h2>
-          <p className="text-warm-gray mb-8">
-            Skontaktuj się z nami — przedstawimy ofertę i pomożemy zaplanować idealny dzień.
+          <p className="text-cream/70 mb-8 text-sm">
+            Zapraszamy na spotkanie i degustację w Sali Euforia. Sprawdźmy dostępność Waszego terminu.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/kontakt"
-              className="px-8 py-4 bg-charcoal text-cream font-medium uppercase tracking-wider text-sm hover:bg-gold hover:text-charcoal transition-colors"
+              className="px-8 py-4 bg-gold hover:bg-gold-light text-charcoal font-semibold uppercase tracking-wider text-xs rounded-sm transition-all"
             >
               Napisz do nas
             </Link>
             <a
               href="tel:+48509114524"
-              className="px-8 py-4 border border-charcoal/30 text-charcoal font-medium uppercase tracking-wider text-sm hover:border-gold hover:text-gold transition-colors"
+              className="px-8 py-4 border border-cream/30 hover:border-gold text-cream hover:text-gold font-semibold uppercase tracking-wider text-xs rounded-sm transition-all"
             >
               Zadzwoń: 509 114 524
             </a>

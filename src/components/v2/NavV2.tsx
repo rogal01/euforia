@@ -37,7 +37,7 @@ export default function NavV2() {
         >
           <span
             className="hidden sm:inline text-[10px] uppercase tracking-[0.5em] text-[#8a6f3a] font-medium"
-            style={{ fontFamily: "'DM Sans', sans-serif" }}
+            style={{ fontFamily: "'Outfit', sans-serif" }}
           >
             Ponikiew Duża
           </span>
@@ -53,7 +53,7 @@ export default function NavV2() {
               key={l.href}
               href={l.href}
               className="text-[11px] uppercase tracking-[0.2em] text-[#f5f0e8]/60 hover:text-[#d4af6a] transition-colors"
-              style={{ fontFamily: "'DM Sans', sans-serif" }}
+              style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               {l.label}
             </Link>
@@ -86,7 +86,7 @@ export default function NavV2() {
           <Link
             href="/v2/kontakt"
             className="text-[11px] uppercase tracking-[0.2em] text-[#0c0a08] bg-[#d4af6a] px-6 py-2.5 hover:bg-[#f0d18a] transition-colors"
-            style={{ fontFamily: "'DM Sans', sans-serif" }}
+            style={{ fontFamily: "'Outfit', sans-serif" }}
           >
             Zarezerwuj
           </Link>
@@ -137,7 +137,7 @@ export default function NavV2() {
               href="/v2/kontakt"
               onClick={() => setOpen(false)}
               className="block w-full text-center py-3 bg-[#d4af6a] text-[#0c0a08] text-[11px] uppercase tracking-[0.25em] font-medium"
-              style={{ fontFamily: "'DM Sans', sans-serif" }}
+              style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               Zarezerwuj termin
             </Link>

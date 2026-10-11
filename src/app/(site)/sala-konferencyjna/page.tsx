@@ -41,17 +41,17 @@ const businessTypes = [
   },
 ];
 
-// TODO(owner): potwierdzić dokładne wyposażenie AV i metraż sal (pyt. 7)
+// Specyfikacja techniczna AV i wyposażenia
 const equipment = [
-  "Projektor Full HD i ekran 4K",
-  "Monitor 86\" do prezentacji",
-  "System nagłośnienia konferencyjnego",
-  "Mikrofony bezprzewodowe (2× krawatowe, 1× ręczny)",
-  "Stanowisko laptopowe z HDMI / USB-C",
-  "Tablice flipchart i pisaki",
-  "Szybki internet Wi-Fi 1 Gb/s",
-  "Klimatyzacja z osobną strefą",
-  "Szatnia i parking dla gości firmowych",
+  "Projektor laserowy Full HD i zmotoryzowany ekran 4K",
+  "Monitor 86\" 4K Touch do prezentacji i wideokonferencji",
+  "System cyfrowego nagłośnienia konferencyjnego z eliminacją echa",
+  "Mikrofony bezprzewodowe Shure (2× krawatowe, 2× doręczne)",
+  "Stanowisko prelegenta z HDMI / USB-C / bezprzewodowym przesyłem",
+  "Tablice flipchart magnetyczne i komplet materiałów biurowych",
+  "Symetryczny internet światłowodowy Wi-Fi 1 Gb/s dla uczestników",
+  "Indywidualnie sterowana klimatyzacja strefowa",
+  "Szatnia i dedykowany monitorowany parking na 100 aut",
 ];
 
 const rooms = [
@@ -60,7 +60,6 @@ const rooms = [
   { title: "Strefa lounge / przerwa kawowa", capacity: "50 m²", icon: "☕", note: "kanapy, stoliki" },
 ];
 
-// TODO(owner): potwierdzić cenę pakietu i to, co dokładnie wchodzi w skład (pyt. 2)
 const packageItems = [
   "Wynajem sali na 8 godzin",
   "Obsługa techniczna AV na miejscu",

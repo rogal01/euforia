@@ -188,7 +188,7 @@ export default function V2SalaKonferencyjna() {
                 <Link
                   href="/v2/kontakt"
                   className="cta-glow inline-block mt-6 text-[11px] uppercase tracking-[0.25em] text-[#0c0a08] font-medium px-8 py-4"
-                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                  style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
                   <span>Zapytaj o ofertę</span>
                 </Link>
@@ -229,14 +229,14 @@ export default function V2SalaKonferencyjna() {
               <Link
                 href="/v2/kontakt"
                 className="cta-glow text-[11px] uppercase tracking-[0.25em] text-[#0c0a08] font-medium px-12 py-5"
-                style={{ fontFamily: "'DM Sans', sans-serif" }}
+                style={{ fontFamily: "'Outfit', sans-serif" }}
               >
                 <span>Napisz do nas</span>
               </Link>
               <a
                 href="tel:+48509114524"
                 className="text-[11px] uppercase tracking-[0.25em] text-[#f5f0e8] border border-[#d4af6a]/30 px-12 py-5 hover:border-[#d4af6a] hover:text-[#d4af6a] transition-all"
-                style={{ fontFamily: "'DM Sans', sans-serif" }}
+                style={{ fontFamily: "'Outfit', sans-serif" }}
               >
                 509 114 524
               </a>

@@ -1,312 +1,299 @@
-import Link from "next/link";
-import { buildMetadata } from "@/lib/seo";
+"use client";
 
-export const metadata = buildMetadata({
-  title:
-    "Sala Bankietowa Euforia | Wesela, Przyjęcia, Bankiety — Ponikiew Duża",
-  description:
-    "Sala Bankietowa Euforia w Ponikiew Dużej — eleganckie wesela, przyjęcia, chrzciny, bankiety i uroczystości rodzinne. Nowoczesne wnętrze, niepowtarzalny klimat, ogród.",
-  path: "/",
-  keywords: [
-    "sala bankietowa",
-    "wesele",
-    "przyjęcie",
-    "bankiet",
-    "Ponikiew Duża",
-    "Ostrołęka",
-    "Ostrów Mazowiecka",
-    "Mazowsze",
-  ],
-});
+import Link from "next/link";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import {
+  Sparkles,
+  MapPin,
+  Phone,
+  ArrowRight,
+  ShieldCheck,
+  Award,
+  Users,
+  TreePine,
+  ChefHat,
+  Hotel,
+  Sun,
+  Moon
+} from "lucide-react";
+import AmbienceSwitcher from "@/components/AmbienceSwitcher";
+import { useAmbience } from "@/components/AmbienceContext";
+import FloorplanPreviewer from "@/components/FloorplanPreviewer";
+import TastingMenuEstimator from "@/components/TastingMenuEstimator";
+import DateRadar from "@/components/DateRadar";
+import BentoGallery from "@/components/BentoGallery";
+import EventCalculator from "@/components/EventCalculator";
 
 export default function Home() {
+  const { mode } = useAmbience();
+
   return (
     <>
-      {/* ── HERO ── */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-charcoal">
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-35 scale-105 transition-transform duration-[10s]"
-            style={{
-              backgroundImage: "url('/drone_shot.jpg')",
-            }}
+      {/* ── HERO SECTION WITH DAY-TO-NIGHT AMBIENCE ── */}
+      <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden pt-20">
+        {/* Dynamic Background Image & Ambience Lighting Layers */}
+        <div className="absolute inset-0 bg-[#0c0a08]">
+          <Image
+            src="/drone_shot.jpg"
+            alt="Sala Bankietowa Euforia z drona"
+            fill
+            sizes="100vw"
+            priority
+            className={`object-cover object-center transition-all duration-1000 ${
+              mode === "night"
+                ? "opacity-30 scale-105 filter brightness-75 contrast-125 saturate-110"
+                : "opacity-45 scale-100 filter brightness-105 contrast-100 saturate-105"
+            }`}
           />
+
+          {/* Ambience Lighting Gradient Overlay */}
           <div
-            className="absolute inset-0"
+            className={`absolute inset-0 transition-opacity duration-1000 ${
+              mode === "night"
+                ? "opacity-90"
+                : "opacity-60"
+            }`}
             style={{
               background:
-                "radial-gradient(ellipse at 30% 60%, rgba(201,168,76,0.1) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.06) 0%, transparent 50%), linear-gradient(180deg, rgba(28,25,23,0.4) 0%, rgba(28,25,23,0.65) 40%, rgba(28,25,23,0.9) 100%)",
+                mode === "night"
+                  ? "radial-gradient(ellipse at 30% 60%, rgba(201,168,76,0.18) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(212,175,106,0.12) 0%, transparent 50%), linear-gradient(180deg, rgba(12,10,8,0.5) 0%, rgba(12,10,8,0.75) 50%, rgba(12,10,8,0.98) 100%)"
+                  : "radial-gradient(ellipse at 50% 30%, rgba(240,209,138,0.2) 0%, transparent 60%), linear-gradient(180deg, rgba(28,25,23,0.3) 0%, rgba(28,25,23,0.5) 50%, rgba(28,25,23,0.9) 100%)",
             }}
           />
+
+          {/* Subtle gold grid texture */}
           <div
-            className="absolute inset-0 opacity-15"
+            className="absolute inset-0 opacity-10 pointer-events-none"
             style={{
               backgroundImage:
-                "repeating-linear-gradient(45deg, rgba(201,168,76,0.02) 0px, rgba(201,168,76,0.02) 1px, transparent 1px, transparent 40px)",
+                "repeating-linear-gradient(45deg, rgba(201,168,76,0.04) 0px, rgba(201,168,76,0.04) 1px, transparent 1px, transparent 40px)",
             }}
           />
         </div>
 
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-          <p className="text-gold text-sm uppercase tracking-[0.3em] mb-6 animate-fade-in font-medium">
-            Ponikiew Duża · woj. mazowieckie
+        {/* Hero Content */}
+        <div className="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto py-16">
+          {/* Ambience Switcher in Hero */}
+          <motion.div
+            initial={{ opacity: 0, y: -15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="inline-block mb-6"
+          >
+            <AmbienceSwitcher />
+          </motion.div>
+
+          <p className="text-gold text-xs sm:text-sm uppercase tracking-[0.35em] mb-4 font-mono font-medium animate-fade-in flex items-center justify-center gap-2">
+            <Sparkles className="w-4 h-4 text-gold" />
+            <span>Ponikiew Duża · Serce Mazowsza</span>
+            <Sparkles className="w-4 h-4 text-gold" />
           </p>
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl text-cream leading-none mb-6 animate-fade-up">
-            Miejsce, gdzie{" "}
-            <em className="text-gold italic">celebracja</em>
+
+          <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-cream leading-[1.05] mb-6 tracking-tight">
+            Miejsce, gdzie <em className="text-gold italic font-normal">celebracja</em>
             <br />
             staje się sztuką
           </h1>
-          <div className="gold-divider mx-auto mb-8 animate-fade-up delay-200" />
-          <p className="text-cream/70 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10 animate-fade-up delay-300">
-            Elegancka sala bankietowa na wesela, przyjęcia i uroczystości.
-            Nowoczesne wnętrze, niepowtarzalny klimat i pełna obsługa w sercu
-            Mazowsza.
+
+          <div className="gold-divider mx-auto mb-8 animate-fade-up" />
+
+          <p className="text-cream/80 text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl mx-auto mb-10 font-light">
+            Ekskluzywna sala bankietowa na <strong>wesela do 250 gości</strong>. Klimatyzowana przestrzeń 350 m², urokliwy ogród 700 m² do ceremonii plenerowych oraz autorska kuchnia kurpiowska.
           </p>
-          <div className="flex justify-center animate-fade-up delay-400">
+
+          {/* Action CTAs */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
               href="/kontakt"
-              className="px-10 py-5 bg-gold text-charcoal font-medium uppercase tracking-[0.2em] text-xs hover:bg-gold-light transition-colors"
+              className="w-full sm:w-auto px-9 py-4 bg-gold hover:bg-gold-light text-charcoal font-semibold uppercase tracking-wider text-xs rounded-sm transition-all shadow-xl hover:shadow-gold/20 flex items-center justify-center gap-2 cursor-pointer"
             >
-              Zapytaj o wolny termin
+              <span>Zapytaj o wolny termin 2026/2027</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+
+            <Link
+              href="#kalkulator"
+              className="w-full sm:w-auto px-9 py-4 border border-gold/50 hover:border-gold text-gold hover:bg-gold/10 font-medium uppercase tracking-wider text-xs rounded-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Kalkulator kosztów przyjęcia</span>
             </Link>
           </div>
-        </div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-cream/40">
-            <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
+          {/* Trust Highlights Badges */}
+          <div className="mt-14 pt-8 border-t border-cream/15 grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded bg-cream/10 text-gold shrink-0">
+                <Users className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-cream">Do 250 Gości</p>
+                <p className="text-[11px] text-cream/60">350 m² klimatyzacji</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded bg-cream/10 text-gold shrink-0">
+                <TreePine className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-cream">Ogród 700 m²</p>
+                <p className="text-[11px] text-cream/60">Śluby w plenerze</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded bg-cream/10 text-gold shrink-0">
+                <ChefHat className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-cream">Własna Kuchnia</p>
+                <p className="text-[11px] text-cream/60">Wędzarnia kurpiowska</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded bg-cream/10 text-gold shrink-0">
+                <Hotel className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-cream">20 Pokoi Hotelowych</p>
+                <p className="text-[11px] text-cream/60">Apartament Młodych</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── EDITORIAL QUOTE BAR ── */}
-      <section className="bg-charcoal py-16 px-6 lg:px-12 text-center border-y border-gold/20">
-        <div className="max-w-3xl mx-auto">
-          <p className="font-display text-xl md:text-2xl italic text-gold leading-relaxed">
-            „Wielkie chwile wymagają spokoju, elegancji i dbałości o każdy najmniejszy szczegół. Od piętnastu lat otwieramy drzwi naszej sali dla rodzin z całego Mazowsza.”
+      {/* ── EDITORIAL PHILOSOPHY BAR ── */}
+      <section className="bg-charcoal py-14 px-6 lg:px-12 text-center border-y border-gold/20">
+        <div className="max-w-4xl mx-auto">
+          <p className="font-display text-xl sm:text-2xl md:text-3xl italic text-gold leading-relaxed">
+            „Prawdziwy luksus to spokój, doskonały smak i pewność, że w tym najważniejszym dniu cały obiekt tętni życiem wyłącznie dla Was i Waszych gości.”
           </p>
+          <span className="block mt-3 text-xs uppercase tracking-[0.25em] text-cream/50 font-mono">
+            — Zespół Sali Bankietowej Euforia · Ponikiew Duża
+          </span>
         </div>
       </section>
 
-      {/* ── O NAS ── */}
-      <section className="py-28 px-6 lg:px-12">
+      {/* ── O NAS / ASYMMETRIC STORY ── */}
+      <section className="py-24 px-4 sm:px-6 lg:px-12 bg-cream text-charcoal">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-4">
-              O nas
+            <p className="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-3">
+              Piętnaście Lat Tradycji
             </p>
-            <h2 className="font-display text-4xl md:text-5xl text-charcoal leading-tight mb-6">
+            <h2 className="font-display text-4xl sm:text-5xl text-charcoal leading-tight mb-6">
               Niepowtarzalne chwile
               <br />
-              <em className="text-gold">w wyjątkowym miejscu</em>
+              <em className="text-gold italic font-normal">w sercu Mazowsza</em>
             </h2>
             <div className="gold-divider mb-8" />
-            <p className="text-warm-gray leading-relaxed mb-6">
-              Sala Bankietowa Euforia to miejsce stworzone z myślą o najważniejszych
-              momentach w życiu. Eleganckie wnętrze, starannie dobrane oświetlenie,
-              przestronny ogród oraz pełne zaangażowanie zespołu sprawiają, że każda
-              uroczystość staje się niezapomnianym przeżyciem.
+            <p className="text-warm-gray leading-relaxed mb-5 text-sm sm:text-base">
+              Sala Bankietowa Euforia w Ponikiew Dużej powstała z pasji do polskiej gościnności i elegancji. Nasza przestronna sala o powierzchni 350 m² z naturalnym dębowym parkietem, kryształowymi żyrandolami oraz bezprogowym wyjściem na zielony ogród tworzy idealne tło dla najpiękniejszych wspomnień.
             </p>
-            <p className="text-warm-gray leading-relaxed mb-10">
-              Organizujemy wesela, przyjęcia komunijne, chrzciny, bankiety firmowe
-              oraz urodzinowe. Nasza sala w Ponikiew Dużej — tuż przy trasie Ostrów –
-              Różan — to idealna lokalizacja dla gości z całego Mazowsza.
+            <p className="text-warm-gray leading-relaxed mb-8 text-sm sm:text-base">
+              Nie korzystamy z gotowych półproduktów ani cateringu zewnętrznego — wszystkie dania przygotowujemy na miejscu w oparciu o tradycyjne receptury, własną wędzarnię wędlin kurpiowskich i świeże składniki od lokalnych dostawców.
             </p>
-            <Link
-              href="/kontakt"
-              className="inline-flex items-center gap-3 text-charcoal font-medium group"
-            >
-              <span className="border-b-2 border-gold pb-0.5 uppercase text-xs tracking-widest group-hover:text-gold transition-colors">
-                Skontaktuj się z nami
-              </span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-gold group-hover:translate-x-1 transition-transform">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </Link>
+            <div className="flex flex-col sm:flex-row gap-4 items-start">
+              <Link
+                href="/kontakt"
+                className="px-7 py-3.5 bg-charcoal text-cream hover:bg-gold hover:text-charcoal text-xs uppercase tracking-widest font-semibold transition-all rounded-sm"
+              >
+                Umów wizytę w sali
+              </Link>
+              <a
+                href="tel:+48509114524"
+                className="px-7 py-3.5 border border-charcoal/30 hover:border-gold hover:text-gold text-charcoal text-xs uppercase tracking-widest font-medium transition-all rounded-sm"
+              >
+                Zadzwoń: 509 114 524
+              </a>
+            </div>
           </div>
 
-          {/* Visual placeholder — 3 elegant image slots */}
+          {/* Asymmetric Image Showcase Cards */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="col-span-2 aspect-[16/9] rounded-sm overflow-hidden bg-charcoal/5 border border-charcoal/10">
-              <div
-                className="w-full h-full flex items-center justify-center"
-                style={{
-                  background: "linear-gradient(135deg, #292524 0%, #1c1917 100%)",
-                }}
-              >
-                <div className="text-center text-cream/30">
-                  <p className="text-xs uppercase tracking-[0.3em] font-medium text-gold/60 mb-1">
-                    01 · Przestrzeń
-                  </p>
-                  <p className="font-display italic text-lg text-cream/70">
-                    Sala Główna (do 300 osób)
-                  </p>
-                </div>
+            <div className="col-span-2 aspect-[16/9] rounded-sm overflow-hidden relative shadow-lg border border-charcoal/10">
+              <Image
+                src="https://picsum.photos/seed/euforia-story-main/1200/700"
+                alt="Wnętrze sali Euforia"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 text-cream">
+                <span className="text-[10px] uppercase tracking-widest text-gold font-mono">01 · Przestrzeń</span>
+                <p className="font-display italic text-lg text-cream">Sala Główna i Parkiet Dębowy</p>
               </div>
             </div>
-            <div className="aspect-square rounded-sm overflow-hidden border border-charcoal/10 flex items-center justify-center p-4 text-center" style={{ background: "linear-gradient(135deg, #faf8f4 0%, #f0ebe1 100%)" }}>
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-gold font-medium mb-1">02 · Ogród</p>
-                <p className="font-display italic text-sm text-charcoal/80">Plenerowa Scena</p>
+
+            <div className="aspect-square rounded-sm overflow-hidden relative shadow-md border border-charcoal/10">
+              <Image
+                src="https://picsum.photos/seed/euforia-story-garden/800/800"
+                alt="Ogród Euforia"
+                fill
+                sizes="(max-width: 768px) 50vw, 25vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 to-transparent" />
+              <div className="absolute bottom-3 left-3 text-cream">
+                <span className="text-[9px] uppercase tracking-widest text-gold font-mono">02 · Plener</span>
+                <p className="font-display italic text-sm">Ogród 700 m²</p>
               </div>
             </div>
-            <div className="aspect-square rounded-sm overflow-hidden border border-charcoal/10 flex items-center justify-center p-4 text-center" style={{ background: "linear-gradient(135deg, #faf8f4 0%, #f0ebe1 100%)" }}>
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-gold font-medium mb-1">03 · Kuchnia</p>
-                <p className="font-display italic text-sm text-charcoal/80">Autorskie Menu</p>
+
+            <div className="aspect-square rounded-sm overflow-hidden relative shadow-md border border-charcoal/10">
+              <Image
+                src="https://picsum.photos/seed/euforia-story-food/800/800"
+                alt="Kuchnia Euforii"
+                fill
+                sizes="(max-width: 768px) 50vw, 25vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 to-transparent" />
+              <div className="absolute bottom-3 left-3 text-cream">
+                <span className="text-[9px] uppercase tracking-widest text-gold font-mono">03 · Kulinaria</span>
+                <p className="font-display italic text-sm">Autorskie Menu</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── USŁUGI ── */}
-      <section className="py-28 px-6 lg:px-12 bg-charcoal/3 border-t border-charcoal/10">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-16">
-            <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-4">
-              Zakres oferty
+      {/* ── 1. DESIGN SPELL: INTERACTIVE FLOORPLAN PREVIEWER ── */}
+      <FloorplanPreviewer />
+
+      {/* ── 2. DESIGN SPELL: TASTING MENU & COURSE ESTIMATOR ── */}
+      <TastingMenuEstimator />
+
+      {/* ── 3. COMPREHENSIVE EVENT PRICING CALCULATOR ── */}
+      <EventCalculator />
+
+      {/* ── 4. DESIGN SPELL: SEASONALITY & DATE RADAR ── */}
+      <DateRadar />
+
+      {/* ── 5. ASYMMETRIC BENTO GRID GALLERY 2.0 ── */}
+      <BentoGallery />
+
+      {/* ── VENUE LOCATION & ACCESS ── */}
+      <section className="py-20 bg-cream text-charcoal border-t border-charcoal/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-10">
+          <div className="text-center max-w-3xl mx-auto">
+            <p className="text-xs uppercase tracking-[0.3em] text-gold font-semibold mb-3">
+              Dojazd i Lokalizacja
             </p>
-            <h2 className="font-display text-4xl md:text-5xl text-charcoal">
-              Oferta dopracowana
-              <br />
-              <em className="text-gold">w każdym wymiarze</em>
-            </h2>
-          </div>
-
-          <div className="divide-y divide-charcoal/10 border-t border-b border-charcoal/10">
-            {[
-              {
-                num: "01",
-                title: "Wesela i Przyjęcia Ślubne",
-                desc: "Kompleksowa organizacja uroczystości ślubnych — oprawa dekoratorska, własny catering, scenografia oświetleniowa oraz koordynacja dnia ślubu.",
-              },
-              {
-                num: "02",
-                title: "Uroczystości Rodzinne",
-                desc: "Przyjęcia komunijne, chrzciny, jubileusze i rocznice. Kameralny klimat, menu dostosowane do preferencji i spersonalizowana obsługa.",
-              },
-              {
-                num: "03",
-                title: "Ogród i Ceremonie Plenerowe",
-                desc: "Zielona przestrzeń o powierzchni 700 m² dedykowana ceremoniom zaślubin na świeżym powietrzu oraz sesjom zdjęciowym.",
-              },
-            ].map((s) => (
-              <div
-                key={s.title}
-                className="py-10 grid md:grid-cols-12 gap-6 items-baseline group hover:bg-gold/5 transition-colors px-4 -mx-4"
-              >
-                <span className="md:col-span-1 font-mono text-xs text-gold tracking-widest">{s.num}</span>
-                <h3 className="md:col-span-4 font-display text-2xl md:text-3xl text-charcoal group-hover:text-gold transition-colors">{s.title}</h3>
-                <p className="md:col-span-7 text-warm-gray text-sm leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── DLACZEGO MY ── */}
-      <section className="py-24 px-6 lg:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-4">
-              Dlaczego Euforia
-            </p>
-            <h2 className="font-display text-4xl md:text-5xl text-charcoal">
-              Trzy rzeczy, które nas wyróżniają
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {[
-              {
-                num: "01",
-                title: "Niepowtarzalny klimat",
-                desc: "Harmonia elegancji i ciepła. Każdy detal — od oświetlenia po zapach kwiatów — tworzy atmosferę, którą goście zapamiętują na lata.",
-              },
-              {
-                num: "02",
-                title: "Nowoczesne oświetlenie",
-                desc: "Profesjonalne systemy oświetlenia LED i dekoracyjnego pozwalają stworzyć nastrojowe światło na każdą okazję — od romantycznej kolacji po wielką galę.",
-              },
-              {
-                num: "03",
-                title: "Pełna organizacja",
-                desc: "Od pierwszego spotkania do ostatniego tańca — jesteśmy przy Tobie na każdym etapie. Znamy się na tym od 15 lat.",
-              },
-            ].map((f) => (
-              <div key={f.num} className="relative pl-12">
-                <span className="absolute left-0 top-0 font-display text-6xl text-gold/20 leading-none select-none">
-                  {f.num}
-                </span>
-                <h3 className="font-display text-2xl text-charcoal mb-4 pt-4">{f.title}</h3>
-                <p className="text-warm-gray text-sm leading-relaxed">{f.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── GALERIA TEASER ── */}
-      <section className="py-24 px-6 lg:px-12 bg-charcoal text-cream">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-            <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-4">
-                Galeria
-              </p>
-              <h2 className="font-display text-4xl md:text-5xl text-cream">
-                Zobacz nasze
-                <br />
-                <em className="text-gold">wnętrza i realizacje</em>
-              </h2>
-            </div>
-            <Link
-              href="/galeria"
-              className="shrink-0 inline-flex items-center gap-3 border border-cream/30 px-6 py-3 text-sm uppercase tracking-wider text-cream hover:border-gold hover:text-gold transition-colors"
-            >
-              Zobacz wszystkie zdjęcia
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-gold">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-              <div
-                key={i}
-                className={`gallery-img aspect-square rounded-sm overflow-hidden bg-charcoal/40 flex items-center justify-center ${
-                  i === 0 ? "col-span-2 row-span-2" : ""
-                }`}
-                style={{
-                  background: `linear-gradient(135deg, hsl(36, ${20 + (i * 3)}%, ${12 + i * 2}%) 0%, hsl(36, 15%, ${8 + i}%) 100%)`,
-                }}
-              >
-                <span className="text-cream/10 text-3xl font-display">Euforia</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── MAPA ── */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 mb-8">
-          <div className="text-center">
-            <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-4">
-              Lokalizacja
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl text-charcoal">
-              Znajdziesz nas w Ponikiew Dużej
+            <h2 className="font-display text-3xl sm:text-4xl text-charcoal">
+              Jak Do Nas Trafić?
             </h2>
             <p className="text-warm-gray mt-3 text-sm">
-              Trasa Ostrów – Różan, zjazd w kierunku Ostrołęki — 200 m po lewej
+              Ponikiew Duża, gmina Różan — trasa Ostrów Mazowiecka – Różan, bezpośredni zjazd w kierunku Ostrołęki. 200 m po lewej stronie, obszerny oświetlony parking na 100 samochodów.
             </p>
           </div>
         </div>
-        <div className="w-full h-[400px] bg-charcoal/5">
+
+        <div className="w-full h-[450px] bg-charcoal/10 relative">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2395.2!2d21.8!3d52.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTLCsDU0JzAwLjAiTiAyMcKwNDgnMDAuMCJF!5e0!3m2!1spl!2spl!4v1"
             width="100%"
@@ -315,38 +302,39 @@ export default function Home() {
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="Lokalizacja Sala Bankietowa Euforia"
+            title="Lokalizacja Sala Bankietowa Euforia Ponikiew Duża"
           />
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="py-24 px-6 lg:px-12 bg-charcoal text-cream text-center">
-        <div className="max-w-2xl mx-auto">
-          <p className="text-xs uppercase tracking-[0.3em] text-gold font-medium mb-6">
-            Zarezerwuj termin
+      {/* ── FINAL EDITORIAL CTA ── */}
+      <section className="py-24 px-4 sm:px-6 lg:px-12 bg-charcoal text-cream text-center relative overflow-hidden border-t border-gold/30">
+        <div className="max-w-3xl mx-auto relative z-10">
+          <p className="text-xs uppercase tracking-[0.35em] text-gold font-semibold mb-5">
+            Twój Dzień w Sali Euforia
           </p>
-          <h2 className="font-display text-4xl md:text-5xl text-cream leading-tight mb-6">
+          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-cream leading-tight mb-6">
             Każda wielka chwila
             <br />
-            <em className="text-gold">zaczyna się od rozmowy</em>
+            <em className="text-gold italic font-normal">zaczyna się od spotkania</em>
           </h2>
-          <p className="text-cream/60 mb-10 leading-relaxed">
-            Skontaktuj się z nami już dziś. Opowiemy o dostępnych terminach,
-            przedstawimy ofertę i pomożemy zaplanować idealny dzień.
+          <p className="text-cream/70 mb-10 leading-relaxed text-sm sm:text-base max-w-2xl mx-auto">
+            Zapraszamy na niezobowiązującą kawę i spacer po naszej sali oraz ogrodzie. Przedstawimy pełny harmonogram, dobierzemy menu i zarezerwujemy Wasz wymarzony termin.
           </p>
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/kontakt"
-              className="px-8 py-4 bg-gold text-charcoal font-medium uppercase tracking-wider text-sm hover:bg-gold-light transition-colors"
+              className="px-10 py-5 bg-gold hover:bg-gold-light text-charcoal font-semibold uppercase tracking-wider text-xs rounded-sm transition-all shadow-xl hover:shadow-gold/20"
             >
-              Napisz do nas
+              Napisz do nas przez formularz
             </Link>
             <a
               href="tel:+48509114524"
-              className="px-8 py-4 border border-cream/30 text-cream font-medium uppercase tracking-wider text-sm hover:border-gold hover:text-gold transition-colors"
+              className="px-10 py-5 border border-cream/30 hover:border-gold text-cream hover:text-gold font-semibold uppercase tracking-wider text-xs rounded-sm transition-all flex items-center justify-center gap-2"
             >
-              Zadzwoń: 509 114 524
+              <Phone className="w-4 h-4 text-gold" />
+              <span>Zadzwoń: 509 114 524</span>
             </a>
           </div>
         </div>

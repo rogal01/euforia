@@ -91,7 +91,7 @@ export default function V2Home() {
                 wszystko w jednym miejscu w sercu Mazowsza.
               </p>
               <div className="flex">
-                <Link href="/v2/kontakt" className="cta-glow text-[11px] uppercase tracking-[0.25em] text-[#0c0a08] font-medium px-12 py-5 text-center" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                <Link href="/v2/kontakt" className="cta-glow text-[11px] uppercase tracking-[0.25em] text-[#0c0a08] font-medium px-12 py-5 text-center" style={{ fontFamily: "'Outfit', sans-serif" }}>
                   <span>Zarezerwuj termin</span>
                 </Link>
               </div>
@@ -181,7 +181,7 @@ export default function V2Home() {
             {services.map((s) => (
               <Link href={s.href} key={s.num} className="group block relative border-t border-[#d4af6a]/15 last:border-b hover:border-[#d4af6a]/40 transition-colors">
                 <div className="grid md:grid-cols-12 gap-8 py-10 items-center">
-                  <span className="md:col-span-1 text-[10px] text-[#d4af6a] pt-1" style={{ fontFamily: "'DM Sans', sans-serif" }}>{s.num}</span>
+                  <span className="md:col-span-1 text-[10px] text-[#d4af6a] pt-1" style={{ fontFamily: "'Outfit', sans-serif" }}>{s.num}</span>
                   <div className="md:col-span-4">
                     <h3 className="font-[Playfair_Display] text-3xl md:text-4xl mb-3 text-[#f5f0e8] group-hover:text-[#d4af6a] transition-colors italic">{s.title}</h3>
                     <p className="text-sm text-[#f5f0e8]/50 leading-relaxed max-w-md">{s.desc}</p>
@@ -265,10 +265,10 @@ export default function V2Home() {
           </h2>
           <Reveal delay={400}>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/v2/kontakt" className="cta-glow text-[11px] uppercase tracking-[0.25em] text-[#0c0a08] font-medium px-12 py-5" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+              <Link href="/v2/kontakt" className="cta-glow text-[11px] uppercase tracking-[0.25em] text-[#0c0a08] font-medium px-12 py-5" style={{ fontFamily: "'Outfit', sans-serif" }}>
                 <span>Napisz do nas</span>
               </Link>
-              <a href="tel:+48509114524" className="text-[11px] uppercase tracking-[0.25em] text-[#f5f0e8] border border-[#d4af6a]/30 px-12 py-5 hover:border-[#d4af6a] hover:text-[#d4af6a] transition-all" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+              <a href="tel:+48509114524" className="text-[11px] uppercase tracking-[0.25em] text-[#f5f0e8] border border-[#d4af6a]/30 px-12 py-5 hover:border-[#d4af6a] hover:text-[#d4af6a] transition-all" style={{ fontFamily: "'Outfit', sans-serif" }}>
                 509 114 524
               </a>
             </div>

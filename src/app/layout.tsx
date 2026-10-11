@@ -1,6 +1,21 @@
 import type { Metadata } from "next";
+import { Playfair_Display, Outfit } from "next/font/google";
+import { AmbienceProvider } from "@/components/AmbienceContext";
+import CookieBanner from "@/components/CookieBanner";
 import FloatingThemeSwitcher from "@/components/FloatingThemeSwitcher";
 import "./globals.css";
+
+const playfair = Playfair_Display({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-outfit",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://salabankietowaeuforia.pl"),
@@ -9,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | Sala Bankietowa Euforia",
   },
   description:
-    "Sala Bankietowa Euforia w Ponikiew Dużej — eleganckie wesela, przyjęcia, chrzciny, bankiety i uroczystości rodzinne. Nowoczesne wnętrze, niepowtarzalny klimat, ogród.",
+    "Sala Bankietowa Euforia w Ponikiew Dużej — eleganckie wesela, przyjęcia, chrzciny, bankiety i uroczystości rodzinne. Nowoczesne wnętrze, niepowtarzalny klimat, ogród 700 m².",
   keywords: [
     "sala bankietowa",
     "wesele",
@@ -18,6 +33,7 @@ export const metadata: Metadata = {
     "Ponikiew Duża",
     "Ostrołęka",
     "Ostrów Mazowiecka",
+    "Różan",
     "Mazowsze",
   ],
   authors: [{ name: "Sala Bankietowa Euforia" }],
@@ -37,16 +53,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pl">
-      <body className="min-h-screen flex flex-col bg-cream text-charcoal antialiased">
+    <html lang="pl" className={`${playfair.variable} ${outfit.variable}`}>
+      <body className="min-h-[100dvh] flex flex-col bg-cream text-charcoal antialiased font-sans">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-charcoal focus:text-cream focus:px-4 focus:py-2 focus:text-sm"
         >
           Przejdź do treści
         </a>
-        {children}
-        <FloatingThemeSwitcher />
+        <AmbienceProvider>
+          {children}
+          <CookieBanner />
+          <FloatingThemeSwitcher />
+        </AmbienceProvider>
       </body>
     </html>
   );

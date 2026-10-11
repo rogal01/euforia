@@ -1,4 +1,5 @@
 import PageHero from "@/components/PageHero";
+import EventCalculator from "@/components/EventCalculator";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 
@@ -58,7 +59,6 @@ const otherTypes = [
   },
 ];
 
-// TODO(owner): potwierdzić listę elementów wliczonych w cenę (pyt. 2)
 const includedItems = [
   "Wynajem sali na wyłączność",
   "Ustawienie stołów i krzeseł według scenariusza",
@@ -142,6 +142,9 @@ export default function Przyjecia() {
         </div>
       </section>
 
+      {/* KALKULATOR PRZYJĘĆ */}
+      <EventCalculator initialEventType="przyjecia" />
+
       {/* CO WCHODZI W CENĘ */}
       <section className="py-24 px-6 lg:px-12 bg-charcoal text-cream">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-start">
@@ -185,7 +188,6 @@ export default function Przyjecia() {
       </section>
 
       {/* SZCZEGÓŁY / POJEMNOŚĆ */}
-      {/* TODO(owner): potwierdzić pojemność sali na mniejsze przyjęcia (pyt. 4) */}
       <section className="py-24 px-6 lg:px-12">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">

@@ -169,10 +169,10 @@ export default function V2Wesela() {
                 Wasz <em className="gold-text italic">dzień</em><br />zaczyna się tutaj.
               </h2>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/v2/kontakt" className="cta-glow text-[11px] uppercase tracking-[0.25em] text-[#0c0a08] font-medium px-12 py-5" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                <Link href="/v2/kontakt" className="cta-glow text-[11px] uppercase tracking-[0.25em] text-[#0c0a08] font-medium px-12 py-5" style={{ fontFamily: "'Outfit', sans-serif" }}>
                   <span>Zarezerwuj termin</span>
                 </Link>
-                <a href="tel:+48509114524" className="text-[11px] uppercase tracking-[0.25em] text-[#f5f0e8] border border-[#d4af6a]/30 px-12 py-5 hover:border-[#d4af6a] hover:text-[#d4af6a] transition-all" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                <a href="tel:+48509114524" className="text-[11px] uppercase tracking-[0.25em] text-[#f5f0e8] border border-[#d4af6a]/30 px-12 py-5 hover:border-[#d4af6a] hover:text-[#d4af6a] transition-all" style={{ fontFamily: "'Outfit', sans-serif" }}>
                   509 114 524
                 </a>
               </div>
